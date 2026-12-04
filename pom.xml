@@ -32,10 +32,8 @@
     </parent>
 
     <properties>
-        <java.version>25</java.version>
         <spring-shell.version>4.0.4</spring-shell.version>
         <maven.javadoc.skip>false</maven.javadoc.skip>
-        <maven.compiler.release>25</maven.compiler.release>
     </properties>
 
     <artifactId>jeap-cli-parent</artifactId>
