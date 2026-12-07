@@ -27,7 +27,7 @@
     <parent>
         <groupId>ch.admin.bit.jeap</groupId>
         <artifactId>jeap-internal-spring-boot-parent</artifactId>
-        <version>13.1.0</version>
+        <version>13.3.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
