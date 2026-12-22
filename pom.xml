@@ -27,19 +27,21 @@
     <parent>
         <groupId>ch.admin.bit.jeap</groupId>
         <artifactId>jeap-internal-spring-boot-parent</artifactId>
-        <version>13.1.0</version>
+        <version>15.4.1</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
     <properties>
         <spring-shell.version>4.0.4</spring-shell.version>
+        <!-- temporarily override until internal parent has this or a newer version  -->
+        <jeap-central-publishing-maven-plugin.version>0.37.1</jeap-central-publishing-maven-plugin.version>
         <maven.javadoc.skip>false</maven.javadoc.skip>
     </properties>
 
     <artifactId>jeap-cli-parent</artifactId>
     <name>${project.groupId}:${project.artifactId}</name>
     <description>jEAP CLI Parent</description>
-    <version>2.2.2-SNAPSHOT</version>
+    <version>2.2.3-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <modules>
@@ -67,6 +69,19 @@
                     <configuration>
                         <doclint>none</doclint>
                     </configuration>
+                </plugin>
+                <!-- jeap-central-publishing-maven-plugin 0.35.0 depends on jsr305 3.0.2-oracle-00001, which is not
+                     available on Maven Central. Use the regular jsr305 3.0.2 instead. -->
+                <plugin>
+                    <groupId>ch.admin.bit.jeap</groupId>
+                    <artifactId>jeap-central-publishing-maven-plugin</artifactId>
+                    <dependencies>
+                        <dependency>
+                            <groupId>com.google.code.findbugs</groupId>
+                            <artifactId>jsr305</artifactId>
+                            <version>3.0.2</version>
+                        </dependency>
+                    </dependencies>
                 </plugin>
             </plugins>
         </pluginManagement>
